@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✨ Викторины Premium ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== 🎨 CORE VARIABLES ===== */
+        :root {
+            --transition-smooth: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --shadow-medium: 0 12px 48px rgba(0, 0, 0, 0.18);
+            --shadow-glow: 0 0 40px rgba(255, 255, 255, 0.15);
+            --shadow-neon: 0 0 20px rgba(34, 211, 238, 0.6);
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+            --border-radius-round: 50px;
+            --blur-glass: blur(20px);
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ===== 🔄 RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            padding: 16px;
+            transition: var(--transition-smooth);
+            line-height: 1.6;
+            color: #1e293b;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== 🌌 ANIMATED BACKGROUNDS ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -3;
+            transition: opacity 0.5s ease;
+        }
+
+        body.bg-default {
+            background: 
+                radial-gradient(ellipse at 20% 10%, rgba(102, 126, 234, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(240, 147, 251, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 70%),
+                linear-gradient(135deg, #667eea 0%, #764ba2 35%, #a855f7 70%, #ec4899 100%);
+            background-attachment: fixed;
+        }
+
+        body.bg-default::before {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(2px 2px at 200px 80px, rgba(255,255,255,0.5), transparent);
+            background-size: 200px 200px;
+            animation: twinkle 8s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        body.bg-nature {
+            background: 
+                radial-gradient(ellipse at 10% 20%, rgba(30, 60, 114, 0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 90% 80%, rgba(79, 172, 254, 0.2) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(126, 139, 163, 0.1) 0%, transparent 65%),
+                linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #4facfe 55%, #7e8ba3 80%, #a8edea 100%);
+            background-attachment: fixed;
+        }
+
+        body.bg-nature::before {
+            background-image: 
+                radial-gradient(3px 3px at 30px 50px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(2px 2px at 80px 120px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(4px 4px at 150px 30px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(2px 2px at 200px 180px, rgba(255,255,255,0.35), transparent);
+            background-size: 250px 250px;
+            animation: float 20s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        body.bg-animals {
+            background: 
+                radial-gradient(ellipse at 15% 15%, rgba(19, 78, 94, 0.22) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 85%, rgba(168, 224, 99, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(116, 198, 157, 0.12) 0%, transparent 65%),
+                linear-gradient(135deg, #134e5e 0%, #2d6a6f 25%, #40916c 50%, #74c69d 75%, #a8e063 100%);
+            background-attachment: fixed;
+        }
+
+        body.bg-animals::before {
+            background-image: 
+                radial-gradient(2px 2px at 25px 40px, rgba(255,255,255,0.45), transparent),
+                radial-gradient(3px 3px at 70px 100px, rgba(255,255,255,0.35), transparent),
+                radial-gradient(2px 2px at 140px 25px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(4px 4px at 190px 160px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(2px 2px at 60px 190px, rgba(255,255,255,0.38), transparent);
+            background-size: 220px 220px;
+            animation: sway 18s ease-in-out infinite;
+            opacity: 0.65;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(5px, -3px) rotate(0.5deg); }
+            75% { transform: translate(-3px, 4px) rotate(-0.3deg); }
+        }
+
+        body.bg-symbols {
+            background: 
+                radial-gradient(ellipse at 25% 10%, rgba(255, 65, 108, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 75% 90%, rgba(255, 205, 56, 0.22) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 123, 0, 0.1) 0%, transparent 65%),
+                linear-gradient(135deg, #ff416c 0%, #ff4b2b 25%, #ff7b00 50%, #ffb700 75%, #ffcd38 100%);
+            background-attachment: fixed;
+        }
+
+        body.bg-symbols::before {
+            background-image: 
+                radial-gradient(3px 3px at 35px 60px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(2px 2px at 90px 30px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(4px 4px at 170px 90px, rgba(255,255,255,0.55), transparent),
+                radial-gradient(2px 2px at 40px 170px, rgba(255,255,255,0.45), transparent);
+            background-size: 240px 240px;
+            animation: sparkle 12s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+        body.bg-gaming {
+            background: 
+                radial-gradient(ellipse at center, rgba(34, 211, 238, 0.06) 0%, transparent 65%),
+                linear-gradient(135deg, #0a0a1a 0%, #121232 25%, #1a1a42 50%, #242458 75%, #0f0f2a 100%);
+            background-attachment: fixed;
+        }
+
+        body.bg-gaming::before {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(232, 121, 249, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.04) 0%, transparent 55%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(34, 211, 238, 0.02) 2px, rgba(34, 211, 238, 0.02) 4px);
+            animation: cyberPulse 6s ease-in-out infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes cyberPulse {
+            0%, 100% { opacity: 0.9; filter: hue-rotate(0deg); }
+            50% { opacity: 1; filter: hue-rotate(15deg); }
+        }
+
+        body.bg-gaming::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(34, 211, 238, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: -2;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        /* ===== 🎯 PARTICLE SYSTEM ===== */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 🎮 MAIN MENU ===== */
+        .menu-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .menu-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5em, 6vw, 4em);
+            font-weight: 800;
+            margin: 25px 0 45px;
+            background: linear-gradient(135deg, #fff 0%, #f8fafc 40%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.2);
+            position: relative;
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: -1px;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,255,255,0.3)); }
+            50% { filter: drop-shadow(0 0 35px rgba(255,255,255,0.6)); }
+        }
+
+        .menu-title::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+            border-radius: 3px;
+            animation: shine 2s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleX(0.8); }
+            50% { opacity: 1; transform: translateX(-50%) scaleX(1); }
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 32px;
+            padding: 15px 5px;
+        }
+
+        .quiz-card {
+            min-height: 340px;
+            border-radius: var(--border-radius-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            padding: 40px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: var(--blur-glass);
+            border: 2px solid var(--glass-border);
+            background: var(--glass-bg);
+            box-shadow: var(--shadow-soft);
+            animation: cardEntrance 0.7s ease-out backwards;
+        }
+
+        .quiz-card:nth-child(1) { animation-delay: 0.1s; }
+        .quiz-card:nth-child(2) { animation-delay: 0.2s; }
+        .quiz-card:nth-child(3) { animation-delay: 0.3s; }
+        .quiz-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .quiz-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+
+        .quiz-card:hover::before {
+            left: 100%;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-14px) scale(1.03);
+            box-shadow: var(--shadow-medium), var(--shadow-glow);
+            background: rgba(255,255,255,0.18);
+            border-color: rgba(255,255,255,0.45);
+            z-index: 5;
+        }
+
+        .quiz-card:active {
+            transform: translateY(-10px) scale(1.015);
+            transition-duration: 0.1s;
+        }
+
+        .quiz-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6em, 4vw, 2.1em);
+            font-weight: 700;
+            margin: 20px 0 18px;
+            color: #fff;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+            letter-spacing: -0.4px;
+            line-height: 1.25;
+        }
+
+        .quiz-card p {
+            color: rgba(255,255,255,0.94);
+            font-size: clamp(0.95em, 2.5vw, 1.1em);
+            line-height: 1.6;
+            font-weight: 400;
+            max-width: 92%;
+            opacity: 0.95;
+        }
+
+        .quiz-icon {
+            font-size: clamp(4em, 10vw, 5.5em);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 6px 20px rgba(0,0,0,0.25));
+            transition: var(--transition-bounce);
+            animation: iconFloat 4s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .quiz-card:hover .quiz-icon {
+            transform: scale(1.2) rotate(8deg);
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.35));
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-14px) rotate(3deg); }
+        }
+
+        .floating-decoration {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: floatDecor 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .floating-decoration:nth-child(odd) { animation-delay: -4s; }
+
+        @keyframes floatDecor {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.12; }
+            50% { transform: translateY(-25px) rotate(10deg); opacity: 0.22; }
+        }
+
+        /* ===== 🎮 QUIZ CONTAINER ===== */
+        .quiz-container {
+            max-width: 800px;
+            margin: 25px auto;
+            border-radius: var(--border-radius-xl);
+            padding: 50px 45px;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            border: 3px solid;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(15px);
+            animation: containerSlide 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 20;
+        }
+
+        @keyframes containerSlide {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .quiz-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: calc(var(--border-radius-xl) - 10px);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .quiz-container::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+            border-radius: calc(var(--border-radius-xl) + 3px);
+            pointer-events: none;
+            animation: shimmer 4s linear infinite;
+            opacity: 0;
+        }
+
+        .quiz-container:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255,255,255,0.97);
+            border: none;
+            padding: 14px 28px;
+            border-radius: var(--border-radius-round);
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.98em;
+            transition: var(--transition-bounce);
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            color: #475569;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            background: #fff;
+        }
+
+        .back-btn:active {
+            transform: translateX(-2px) scale(1.02);
+            transition-duration: 0.1s;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 15px 0 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2em, 5vw, 2.8em);
+            font-weight: 800;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin: 10px 0 40px;
+            font-style: italic;
+            font-size: clamp(1em, 3vw, 1.25em);
+            font-weight: 500;
+            opacity: 0.88;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.7);
+            height: 14px;
+            border-radius: 12px;
+            margin: 30px 0 35px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            animation: progressShine 2.5s ease-in-out infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 0%;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.18);
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+            animation: fillGlow 2s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fillGlow {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .question-counter {
+            text-align: center;
+            margin: 18px 0 28px;
+            font-weight: 600;
+            font-size: 0.95em;
+            letter-spacing: 0.6px;
+            opacity: 0.92;
+            text-transform: uppercase;
+        }
+
+        .question {
+            font-size: clamp(1.35em, 4vw, 1.7em);
+            margin: 25px 0 40px;
+            line-height: 1.55;
+            text-align: center;
+            font-weight: 700;
+            color: inherit;
+            padding: 0 15px;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0 35px;
+        }
+
+        .answer-btn {
+            border: 2.5px solid;
+            padding: 24px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1em, 2.8vw, 1.12em);
+            font-weight: 600;
+            transition: var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+        }
+
+        .answer-btn::before {
+            content: attr(data-number);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1em;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .answer-btn span {
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            transform: translateY(-5px) scale(1.025);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+            z-index: 2;
+        }
+
+        .answer-btn:active:not(:disabled) {
+            transform: translateY(-2px) scale(1.01);
+            transition-duration: 0.1s;
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.88;
+            transform: none !important;
+        }
+
+        .answer-btn.correct {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            border-color: #15803d;
+            box-shadow: 0 8px 28px rgba(34, 197, 94, 0.45);
+            animation: correctPop 0.5s ease-out;
+        }
+
+        .answer-btn.wrong {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border-color: #b91c1c;
+            box-shadow: 0 8px 28px rgba(239, 68, 68, 0.45);
+            animation: wrongShake 0.5s ease-out;
+        }
+
+        @keyframes correctPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.06); }
+            70% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .start-screen, .result-screen {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .btn-primary {
+            border: none;
+            padding: 20px 55px;
+            font-size: 0.95em;
+            font-weight: 700;
+            border-radius: var(--border-radius-round);
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            margin: 32px 0 20px;
+            transition: var(--transition-bounce);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 14px 45px rgba(0,0,0,0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-2px) scale(1.025);
+            transition-duration: 0.1s;
+        }
+
+        .result-message {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5em, 4vw, 2em);
+            font-weight: 700;
+            margin: 30px 0 18px;
+            line-height: 1.35;
+        }
+
+        .score {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5em, 10vw, 5.5em);
+            font-weight: 800;
+            margin: 25px 0 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 25px rgba(0,0,0,0.12);
+            position: relative;
+            animation: scorePop 0.8s ease-out;
+        }
+
+        @keyframes scorePop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .score::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            border-radius: 3px;
+            opacity: 0.5;
+        }
+
+        .hidden {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 26px;
+            border-radius: 35px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin: 18px 0 30px;
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .category-badge::before {
+            content: '📁';
+            font-size: 1.2em;
+        }
+
+        .decoration {
+            text-align: center;
+            font-size: clamp(2.5em, 7vw, 3.5em);
+            margin: 20px 0 30px;
+            animation: bounceDecor 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 6px 18px rgba(0,0,0,0.18));
+            display: inline-flex;
+            gap: 15px;
+        }
+
+        @keyframes bounceDecor {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        /* ===== 🌿 NATURE THEME ===== */
+        .theme-nature .quiz-container {
+            background: linear-gradient(145deg, #f8fbf9 0%, #e8f5f0 40%, #d4edda 100%);
+            border-color: #22c55e;
+        }
+        .theme-nature h1 { color: #166534; text-shadow: 0 3px 12px rgba(34, 197, 94, 0.18); }
+        .theme-nature .subtitle, .theme-nature .question-counter { color: #15803d; font-weight: 600; }
+        .theme-nature .question { color: #166534; }
+        .theme-nature .progress-fill { background: linear-gradient(90deg, #22c55e, #16a34a, #15803d); }
+        .theme-nature .category-badge { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .theme-nature .answer-btn { border-color: #22c55e; color: #166534; }
+        .theme-nature .answer-btn::before { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+        .theme-nature .answer-btn:hover:not(:disabled) { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border-color: #15803d; }
+        .theme-nature .answer-btn:hover:not(:disabled)::before { background: rgba(255,255,255,0.28); color: white; }
+        .theme-nature .btn-primary { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .theme-nature .btn-primary:hover { background: linear-gradient(135deg, #16a34a, #15803d); }
+        .theme-nature .back-btn { color: #166534; }
+        .theme-nature .result-message { color: #166534; }
+        .theme-nature .score { background: linear-gradient(135deg, #22c55e, #16a34a); -webkit-background-clip: text; background-clip: text; }
+
+        /* ===== 🦁 ANIMALS THEME ===== */
+        .theme-animals .quiz-container {
+            background: linear-gradient(145deg, #f9fbf5 0%, #f0f9e8 40%, #e0f0d0 100%);
+            border-color: #65a30d;
+        }
+        .theme-animals h1 { color: #3f6212; text-shadow: 0 3px 12px rgba(101, 163, 13, 0.18); }
+        .theme-animals .subtitle, .theme-animals .question-counter { color: #65a30d; font-weight: 600; }
+        .theme-animals .question { color: #3f6212; }
+        .theme-animals .progress-fill { background: linear-gradient(90deg, #84cc16, #65a30d, #4d7c0f); }
+        .theme-animals .category-badge { background: linear-gradient(135deg, #84cc16, #65a30d); }
+        .theme-animals .answer-btn { border-color: #65a30d; color: #3f6212; }
+        .theme-animals .answer-btn::before { background: linear-gradient(135deg, #84cc16, #65a30d); color: white; }
+        .theme-animals .answer-btn:hover:not(:disabled) { background: linear-gradient(135deg, #84cc16, #65a30d); color: #fff; border-color: #4d7c0f; }
+        .theme-animals .answer-btn:hover:not(:disabled)::before { background: rgba(255,255,255,0.28); color: white; }
+        .theme-animals .btn-primary { background: linear-gradient(135deg, #84cc16, #65a30d); }
+        .theme-animals .btn-primary:hover { background: linear-gradient(135deg, #65a30d, #4d7c0f); }
+        .theme-animals .back-btn { color: #3f6212; }
+        .theme-animals .result-message { color: #3f6212; }
+        .theme-animals .score { background: linear-gradient(135deg, #84cc16, #65a30d); -webkit-background-clip: text; background-clip: text; }
+
+        /* ===== 🚩 SYMBOLS THEME ===== */
+        .theme-symbols .quiz-container {
+            background: linear-gradient(145deg, #fffaf5 0%, #fff4e6 40%, #ffedd5 100%);
+            border-color: #ea580c;
+        }
+        .theme-symbols h1 { color: #9a3412; text-shadow: 0 3px 12px rgba(234, 88, 12, 0.18); }
+        .theme-symbols .subtitle, .theme-symbols .question-counter { color: #ea580c; font-weight: 600; }
+        .theme-symbols .question { color: #9a3412; }
+        .theme-symbols .progress-fill { background: linear-gradient(90deg, #f97316, #ea580c, #c2410c); }
+        .theme-symbols .category-badge { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .theme-symbols .answer-btn { border-color: #ea580c; color: #9a3412; }
+        .theme-symbols .answer-btn::before { background: linear-gradient(135deg, #f97316, #ea580c); color: white; }
+        .theme-symbols .answer-btn:hover:not(:disabled) { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border-color: #c2410c; }
+        .theme-symbols .answer-btn:hover:not(:disabled)::before { background: rgba(255,255,255,0.28); color: white; }
+        .theme-symbols .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .theme-symbols .btn-primary:hover { background: linear-gradient(135deg, #ea580c, #c2410c); }
+        .theme-symbols .back-btn { color: #9a3412; }
+        .theme-symbols .result-message { color: #9a3412; }
+        .theme-symbols .score { background: linear-gradient(135deg, #f97316, #ea580c); -webkit-background-clip: text; background-clip: text; }
+
+        /* ===== 🎮 GAMING THEME - ИСПРАВЛЕННАЯ ВИДИМОСТЬ ===== */
+        .theme-gaming .quiz-container {
+            /* Более светлый тёмный фон для читаемости */
+            background: linear-gradient(145deg, #111827 0%, #1a2332 40%, #243044 100%);
+            border-color: #22d3ee;
+            color: #ffffff;
+        }
+
+        /* Заголовки - яркий неон */
+        .theme-gaming h1 { 
+            color: #22d3ee; 
+            text-shadow: 
+                0 0 15px rgba(34, 211, 238, 0.6), 
+                0 0 30px rgba(34, 211, 238, 0.3),
+                0 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: -0.6px;
+        }
+
+        /* Подзаголовок - яркий розовый */
+        .theme-gaming .subtitle { 
+            color: #e879f9;
+            text-shadow: 
+                0 0 10px rgba(232, 121, 249, 0.5),
+                0 1px 4px rgba(0, 0, 0, 0.8);
+            font-weight: 600;
+        }
+
+        /* Счётчик вопросов */
+        .theme-gaming .question-counter { 
+            color: #f0f9ff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+            font-weight: 700;
+            background: rgba(34, 211, 238, 0.15);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        /* Вопрос - белый с неоновым свечением */
+        .theme-gaming .question { 
+            color: #ffffff;
+            text-shadow: 
+                0 0 20px rgba(34, 211, 238, 0.4),
+                0 2px 10px rgba(0, 0, 0, 0.8);
+            letter-spacing: -0.3px;
+        }
+
+        /* Прогресс-бар */
+        .theme-gaming .progress-fill { 
+            background: linear-gradient(90deg, #22d3ee, #818cf8, #e879f9, #f472b6);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+        }
+
+        /* Бейдж категории */
+        .theme-gaming .category-badge { 
+            background: linear-gradient(135deg, #22d3ee, #818cf8);
+            box-shadow: 0 5px 25px rgba(34, 211, 238, 0.4);
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Кнопки ответов - КЛЮЧЕВОЙ ФИКС */
+        .theme-gaming .answer-btn { 
+            /* Светлый фон для контраста с тёмным фоном */
+            border: 2.5px solid #22d3ee; 
+            color: #ffffff;
+            background: linear-gradient(145deg, #1e293b 0%, #253545 100%);
+            box-shadow: 
+                0 5px 20px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Номера ответов */
+        .theme-gaming .answer-btn::before {
+            background: linear-gradient(135deg, #22d3ee, #06b6d4);
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+        }
+
+        /* Текст ответов с тенью для читаемости */
+        .theme-gaming .answer-btn span {
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Ховер на ответах */
+        .theme-gaming .answer-btn:hover:not(:disabled) { 
+            background: linear-gradient(135deg, #22d3ee, #06b6d4); 
+            color: #0f172a;
+            border-color: #67e8f9;
+            box-shadow: 
+                0 0 35px rgba(34, 211, 238, 0.7), 
+                0 10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-6px) scale(1.035);
+        }
+
+        .theme-gaming .answer-btn:hover:not(:disabled)::before {
+            background: rgba(15, 23, 42, 0.92);
+            color: #22d3ee;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+
+        .theme-gaming .answer-btn:hover:not(:disabled) span {
+            color: #0f172a;
+            text-shadow: none;
+        }
+
+        /* Основная кнопка */
+        .theme-gaming .btn-primary { 
+            background: linear-gradient(135deg, #22d3ee, #818cf8, #e879f9);
+            box-shadow: 0 8px 35px rgba(34, 211, 238, 0.5);
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .theme-gaming .btn-primary:hover { 
+            box-shadow: 0 0 50px rgba(34, 211, 238, 0.8), 0 15px 50px rgba(0, 0, 0, 0.5);
+            transform: translateY(-5px) scale(1.06);
+        }
+
+        .theme-gaming .btn-primary span {
+            color: #ffffff;
+        }
+
+        /* Кнопка "Назад" */
+        .theme-gaming .back-btn { 
+            color: #0f172a;
+            background: linear-gradient(135deg, #22d3ee, #67e8f9);
+            font-weight: 700;
+            box-shadow: 0 5px 22px rgba(34, 211, 238, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .theme-gaming .back-btn:hover {
+            background: linear-gradient(135deg, #67e8f9, #22d3ee);
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.6);
+        }
+
+        /* Результат */
+        .theme-gaming .result-message { 
+            color: #22d3ee;
+            text-shadow: 
+                0 0 20px rgba(34, 211, 238, 0.6),
+                0 1px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .theme-gaming .score { 
+            color: #e879f9;
+            text-shadow: 
+                0 0 30px rgba(232, 121, 249, 0.7), 
+                0 0 60px rgba(232, 121, 249, 0.35),
+                0 2px 8px rgba(0, 0, 0, 0.8);
+            background: none;
+            -webkit-text-fill-color: unset;
+        }
+
+        /* Описание результата */
+        .theme-gaming #desc-gaming {
+            color: #e2e8f0 !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Текст в стартовом экране */
+        .theme-gaming #start-gaming p {
+            color: #e2e8f0 !important;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* ===== 🎊 CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: confettiFall 4s ease-out forwards;
+            border-radius: 2px;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            25% { opacity: 1; }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 🔄 PAGE TRANSITION ===== */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 0.6s ease-out 0.4s forwards;
+            pointer-events: none;
+        }
+
+        .page-transition::before {
+            content: '✨';
+            font-size: 5em;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* ===== 📱 RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .quiz-grid {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+            .quiz-card {
+                min-height: 310px;
+                padding: 35px 28px;
+            }
+            .quiz-container {
+                padding: 40px 28px;
+                margin: 20px 8px;
+            }
+            .answers {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .answer-btn {
+                padding: 20px 18px;
+            }
+            .btn-primary {
+                padding: 18px 45px;
+                width: 100%;
+                max-width: 340px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .quiz-card { min-height: 285px; padding: 28px 22px; }
+            .quiz-icon { font-size: 4em; }
+            .quiz-container { padding: 35px 20px; }
+            .back-btn { padding: 12px 22px; font-size: 0.92em; }
+            .answers { gap: 14px; }
+            .answer-btn { padding: 18px 16px; font-size: 1em; }
+            .answer-btn::before { width: 32px; height: 32px; font-size: 0.92em; }
+            .btn-primary { padding: 16px 38px; font-size: 0.9em; }
+            .score { font-size: 4em; }
+            .quiz-container { padding: 30px 16px; }
+            .back-btn { padding: 10px 18px; font-size: 0.85em; top: 15px; left: 15px; }
+            h1 { font-size: 1.8em; margin-top: 45px; }
+        }
+
+        /* ===== ♿ ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (prefers-contrast: high) {
+            .answer-btn, .btn-primary, .back-btn {
+                border-width: 3px !important;
+            }
+            .quiz-card {
+                border-width: 3px !important;
+            }
+        }
+
+        .quiz-card:focus-visible,
+        .answer-btn:focus-visible,
+        .btn-primary:focus-visible,
+        .back-btn:focus-visible {
+            outline: 3px solid #667eea;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body class="bg-default">
+    <!-- Particle Container -->
+    <div id="particles" aria-hidden="true"></div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+    <!-- Main Menu -->
+    <div class="menu-container" id="mainMenu">
+        <h1 class="menu-title">✨ Викторины Premium ✨</h1>
+        <div class="quiz-grid">
+            <div class="quiz-card nature" onclick="openQuiz('planet')" role="button" tabindex="0" aria-label="Викторина: Тайны нашей планеты">
+                <span class="floating-decoration" style="top:10%;left:10%">🌿</span>
+                <span class="floating-decoration" style="bottom:15%;right:12%">🏔️</span>
+                <div class="quiz-icon">🌍</div>
+                <h3>Тайны нашей планеты</h3>
+                <p>География, природные явления, океаны, горы, пустыни и рекорды природы</p>
+            </div>
+            
+            <div class="quiz-card animals" onclick="openQuiz('animals')" role="button" tabindex="0" aria-label="Викторина: Загадки живой природы">
+                <span class="floating-decoration" style="top:12%;right:8%">🦋</span>
+                <span class="floating-decoration" style="bottom:10%;left:15%">🌺</span>
+                <div class="quiz-icon">🦁</div>
+                <h3>Загадки живой природы</h3>
+                <p>Животные, растения, экосистемы и необычные факты из мира биологии</p>
+            </div>
+            
+            <div class="quiz-card symbols" onclick="openQuiz('symbols')" role="button" tabindex="0" aria-label="Викторина: Язык жестов и символов">
+                <span class="floating-decoration" style="top:8%;left:20%">🎌</span>
+                <span class="floating-decoration" style="bottom:18%;right:10%">✨</span>
+                <div class="quiz-icon">🚩</div>
+                <h3>Язык жестов и символов</h3>
+                <p>Флаги стран, дорожные знаки, эмодзи и жесты в разных культурах</p>
+            </div>
+            
+            <div class="quiz-card gaming" onclick="openQuiz('gaming')" role="button" tabindex="0" aria-label="Викторина: Видеоигры и виртуальные миры">
+                <span class="floating-decoration" style="top:15%;left:8%">⚡</span>
+                <span class="floating-decoration" style="bottom:12%;right:15%">🎯</span>
+                <div class="quiz-icon">🎮</div>
+                <h3>Видеоигры и виртуальные миры</h3>
+                <p>Популярные игры, персонажи, игровые механики и история гейминга</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz 1: Planet Mysteries -->
+    <div class="quiz-container theme-nature hidden" id="quiz-planet" role="region" aria-label="Викторина: Тайны нашей планеты">
+        <button class="back-btn" onclick="backToMenu()" aria-label="Вернуться в меню">
+            <span>←</span> Назад
+        </button>
+        <h1>🌍 Тайны нашей планеты</h1>
+        <p class="subtitle">География и природные рекорды</p>
+        
+        <div class="start-screen" id="start-planet">
+            <div class="decoration">🏔️ 🌊 🏜️ 🌋</div>
+            <p style="font-size: clamp(1.1em, 3vw, 1.3em); color: #166534; margin: 28px 0; line-height: 1.75;">
+                Исследуйте удивительный мир географии и природных явлений!<br><br>
+                <strong>Проверьте свои знания</strong> о самых высоких горах, длинных реках, 
+                глубоких озёрах и других рекордах Земли.
+            </p>
+            <button class="btn-primary" onclick="startQuiz('planet')" aria-label="Начать викторину о планете">🚀 Начать приключение</button>
+        </div>
+
+        <div class="quiz-screen hidden" id="screen-planet">
+            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс викторины">
+                <div class="progress-fill" id="progress-planet"></div>
+            </div>
+            <div class="question-counter" id="counter-planet" aria-live="polite">Вопрос 1 из 10</div>
+            <div class="category-badge" id="badge-planet">Категория</div>
+            <div class="question" id="question-planet" aria-live="polite">Текст вопроса</div>
+            <div class="answers" id="answers-planet" role="group" aria-label="Варианты ответов"></div>
+        </div>
+
+        <div class="result-screen hidden" id="result-planet">
+            <div class="decoration">🏆 🌟 ✨ 🌍</div>
+            <div class="result-message" id="message-planet" aria-live="polite"></div>
+            <div class="score" id="score-planet" aria-label="Ваш счёт"></div>
+            <p id="desc-planet" style="color: #166534; margin: 22px 0; font-size: clamp(1em, 2.8vw, 1.2em); line-height: 1.65;"></p>
+            <button class="btn-primary" onclick="restartQuiz('planet')" aria-label="Пройти викторину ещё раз">🔄 Пройти ещё раз</button>
+        </div>
+    </div>
+
+    <!-- Quiz 2: Animals -->
+    <div class="quiz-container theme-animals hidden" id="quiz-animals" role="region" aria-label="Викторина: Загадки живой природы">
+        <button class="back-btn" onclick="backToMenu()" aria-label="Вернуться в меню">
+            <span>←</span> Назад
+        </button>
+        <h1>🦁 Загадки живой природы</h1>
+        <p class="subtitle">Удивительный мир биологии</p>
+        
+        <div class="start-screen" id="start-animals">
+            <div class="decoration">🦋 🐠 🌿 🦎 🐘</div>
+            <p style="font-size: clamp(1.1em, 3vw, 1.3em); color: #3f6212; margin: 28px 0; line-height: 1.75;">
+                Откройте для себя удивительный мир живой природы!<br><br>
+                <strong>Увлекательные вопросы</strong> о животных, растениях, 
+                экосистемах и самых необычных фактах биологии.
+            </p>
+            <button class="btn-primary" onclick="startQuiz('animals')" aria-label="Начать викторину о животных">🔍 Начать исследование</button>
+        </div>
+
+        <div class="quiz-screen hidden" id="screen-animals">
+            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс викторины">
+                <div class="progress-fill" id="progress-animals"></div>
+            </div>
+            <div class="question-counter" id="counter-animals" aria-live="polite">Вопрос 1 из 12</div>
+            <div class="category-badge" id="badge-animals">Категория</div>
+            <div class="question" id="question-animals" aria-live="polite">Текст вопроса</div>
+            <div class="answers" id="answers-animals" role="group" aria-label="Варианты ответов"></div>
+        </div>
+
+        <div class="result-screen hidden" id="result-animals">
+            <div class="decoration">🏆 🌟 🦁 🌿</div>
+            <div class="result-message" id="message-animals" aria-live="polite"></div>
+            <div class="score" id="score-animals" aria-label="Ваш счёт"></div>
+            <p id="desc-animals" style="color: #3f6212; margin: 22px 0; font-size: clamp(1em, 2.8vw, 1.2em); line-height: 1.65;"></p>
+            <button class="btn-primary" onclick="restartQuiz('animals')" aria-label="Пройти викторину ещё раз">🔁 Исследовать снова</button>
+        </div>
+    </div>
+
+    <!-- Quiz 3: Symbols -->
+    <div class="quiz-container theme-symbols hidden" id="quiz-symbols" role="region" aria-label="Викторина: Язык жестов и символов">
+        <button class="back-btn" onclick="backToMenu()" aria-label="Вернуться в меню">
+            <span>←</span> Назад
+        </button>
+        <h1>🚩 Язык жестов и символов</h1>
+        <p class="subtitle">Флаги, знаки и символы мира</p>
+        
+        <div class="start-screen" id="start-symbols">
+            <div class="decoration">🇯🇵 🛑 ✨ 🙏 🚦</div>
+            <p style="font-size: clamp(1.1em, 3vw, 1.3em); color: #9a3412; margin: 28px 0; line-height: 1.75;">
+                Проверьте свои знания о символах вокруг нас!<br><br>
+                <strong>Интересные вопросы</strong> о флагах стран, дорожных знаках, 
+                эмодзи и культурных жестах со всего мира.
+            </p>
+            <button class="btn-primary" onclick="startQuiz('symbols')" aria-label="Начать викторину о символах">🎯 Начать тест</button>
+        </div>
+
+        <div class="quiz-screen hidden" id="screen-symbols">
+            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс викторины">
+                <div class="progress-fill" id="progress-symbols"></div>
+            </div>
+            <div class="question-counter" id="counter-symbols" aria-live="polite">Вопрос 1 из 10</div>
+            <div class="category-badge" id="badge-symbols">Категория</div>
+            <div class="question" id="question-symbols" aria-live="polite">Текст вопроса</div>
+            <div class="answers" id="answers-symbols" role="group" aria-label="Варианты ответов"></div>
+        </div>
+
+        <div class="result-screen hidden" id="result-symbols">
+            <div class="decoration">🏆 🌟 🚩 ✨</div>
+            <div class="result-message" id="message-symbols" aria-live="polite"></div>
+            <div class="score" id="score-symbols" aria-label="Ваш счёт"></div>
+            <p id="desc-symbols" style="color: #9a3412; margin: 22px 0; font-size: clamp(1em, 2.8vw, 1.2em); line-height: 1.65;"></p>
+            <button class="btn-primary" onclick="restartQuiz('symbols')" aria-label="Пройти викторину ещё раз">🔄 Попробовать снова</button>
+        </div>
+    </div>
+
+    <!-- Quiz 4: Gaming -->
+    <div class="quiz-container theme-gaming hidden" id="quiz-gaming" role="region" aria-label="Викторина: Видеоигры и виртуальные миры">
+        <button class="back-btn" onclick="backToMenu()" aria-label="Вернуться в меню">
+            <span>←</span> Назад
+        </button>
+        <h1>🎮 Видеоигры и виртуальные миры</h1>
+        <p class="subtitle">Мир гейминга</p>
+        
+        <div class="start-screen" id="start-gaming">
+            <div class="decoration">🕹️ 👾 🎯 ⚡ 🏆</div>
+            <p style="font-size: clamp(1.1em, 3vw, 1.3em); margin: 28px 0; line-height: 1.75;">
+                <strong>Для настоящих геймеров!</strong><br><br>
+                Проверьте свои знания о культовых играх, легендарных персонажах, 
+                игровых механиках и истории индустрии видеоигр.
+            </p>
+            <button class="btn-primary" onclick="startQuiz('gaming')" aria-label="Начать игровую викторину">▶️ Start Game</button>
+        </div>
+
+        <div class="quiz-screen hidden" id="screen-gaming">
+            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс уровня">
+                <div class="progress-fill" id="progress-gaming"></div>
+            </div>
+            <div class="question-counter" id="counter-gaming" aria-live="polite">Level 1/10</div>
+            <div class="category-badge" id="badge-gaming">Category</div>
+            <div class="question" id="question-gaming" aria-live="polite">Question text</div>
+            <div class="answers" id="answers-gaming" role="group" aria-label="Answer options"></div>
+        </div>
+
+        <div class="result-screen hidden" id="result-gaming">
+            <div class="decoration">🏆 🌟 🎮 ⚡</div>
+            <div class="result-message" id="message-gaming" aria-live="polite"></div>
+            <div class="score" id="score-gaming" aria-label="Your score"></div>
+            <p id="desc-gaming" style="margin: 22px 0; font-size: clamp(1em, 2.8vw, 1.2em); line-height: 1.65;"></p>
+            <button class="btn-primary" onclick="restartQuiz('gaming')" aria-label="Play again">🔄 Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== 🎮 QUIZ DATA =====
+        const quizzes = {
+            planet: {
+                questions: [
+                    { category: "Горы", question: "Какая гора является самой высокой в мире?", answers: ["К2", "Эверест (Джомолунгма)", "Килиманджаро", "Аконкагуа"], correct: 1 },
+                    { category: "Реки", question: "Какая река самая длинная в мире?", answers: ["Амазонка", "Нил", "Янцзы", "Миссисипи"], correct: 0 },
+                    { category: "Океаны", question: "Какой океан самый большой?", answers: ["Атлантический", "Индийский", "Тихий", "Северный Ледовитый"], correct: 2 },
+                    { category: "Пустыни", question: "Какая пустыня самая большая в мире?", answers: ["Сахара", "Гоби", "Антарктическая пустыня", "Аравийская"], correct: 2 },
+                    { category: "Водопады", question: "Какой водопад самый высокий в мире?", answers: ["Ниагарский", "Виктория", "Анхель", "Игуасу"], correct: 2 },
+                    { category: "Озёра", question: "Какое озеро самое глубокое в мире?", answers: ["Виктория", "Байкал", "Каспийское море", "Верхнее"], correct: 1 },
+                    { category: "Климат", question: "Какое место самое холодное на Земле?", answers: ["Сибирь", "Гренландия", "Антарктида", "Аляска"], correct: 2 },
+                    { category: "Вулканы", question: "Какой вулкан самый высокий в мире?", answers: ["Этна", "Везувий", "Охос-дель-Саладо", "Ключевская Сопка"], correct: 2 },
+                    { category: "Леса", question: "Какой лес самый большой в мире?", answers: ["Тайга", "Амазония", "Конго", "Борнео"], correct: 0 },
+                    { category: "Природные явления", question: "Что такое цунами?", answers: ["Ураган", "Землетрясение", "Океаническая волна", "Извержение вулкана"], correct: 2 }
+                ]
+            },
+            animals: {
+                questions: [
+                    { category: "Животные", question: "Какое животное может поворачивать голову на 270 градусов?", answers: ["Сова", "Жираф", "Лемур", "Хамелеон"], correct: 0 },
+                    { category: "Растения", question: "Какое дерево является самым высоким в мире?", answers: ["Секвойя", "Дуб", "Баобаб", "Эвкалипт"], correct: 0 },
+                    { category: "Морская биология", question: "Сколько сердец у осьминога?", answers: ["Одно", "Два", "Три", "Четыре"], correct: 2 },
+                    { category: "Насекомые", question: "Сколько крыльев у пчелы?", answers: ["Два", "Четыре", "Шесть", "Восемь"], correct: 1 },
+                    { category: "Экосистемы", question: "Какой процент кислорода производят океаны?", answers: ["20-30%", "50-80%", "10-15%", "90-95%"], correct: 1 },
+                    { category: "Необычные факты", question: "Какое животное никогда не спит?", answers: ["Акула", "Дельфин", "Жираф", "Слон"], correct: 0 },
+                    { category: "Растения", question: "Какое растение может жить более 4000 лет?", answers: ["Кактус", "Сосна бристлекон", "Дуб", "Баобаб"], correct: 1 },
+                    { category: "Животные", question: "У какого животного уникальный отпечаток как у человека?", answers: ["Коала", "Шимпанзе", "Панда", "Ленивец"], correct: 0 },
+                    { category: "Птицы", question: "Какая птица может летать задом наперёд?", answers: ["Колибри", "Воробей", "Ласточка", "Орёл"], correct: 0 },
+                    { category: "Грибы", question: "Что такое микориза?", answers: ["Ядовитый гриб", "Симбиоз грибов и корней", "Грибковая болезнь", "Вид плесени"], correct: 1 },
+                    { category: "Необычные факты", question: "Какого цвета кожа у белого медведя?", answers: ["Белая", "Розовая", "Чёрная", "Серая"], correct: 2 },
+                    { category: "Экосистемы", question: "Какой процент видов обитает в тропических лесах?", answers: ["25%", "50%", "75%", "90%"], correct: 1 }
+                ]
+            },
+            symbols: {
+                questions: [
+                    { category: "Флаги", question: "Какой стране принадлежит флаг с красным кругом на белом фоне?", answers: ["Китай", "Южная Корея", "Япония", "Вьетнам"], correct: 2 },
+                    { category: "Дорожные знаки", question: "Что означает знак 'Кирпич'?", answers: ["Стоп", "Въезд запрещён", "Главная дорога", "Обгон запрещён"], correct: 1 },
+                    { category: "Эмодзи", question: "Что означает эмодзи 🙏?", answers: ["Приветствие", "Мольба/благодарность", "Высокий пять", "Победа"], correct: 1 },
+                    { category: "Жесты", question: "Что означает жест 'ОК' в Японии?", answers: ["Всё хорошо", "Деньги", "Ноль", "Тишина"], correct: 1 },
+                    { category: "Флаги", question: "Сколько звёзд на флаге США?", answers: ["48", "50", "52", "13"], correct: 1 },
+                    { category: "Дорожные знаки", question: "Какой цвет у знака 'Главная дорога'?", answers: ["Красный", "Жёлтый", "Синий", "Зелёный"], correct: 1 },
+                    { category: "Символы", question: "Что означает символ ☮?", answers: ["Любовь", "Мир", "Свобода", "Единство"], correct: 1 },
+                    { category: "Жесты", question: "Что означает поднятый большой палец в Греции?", answers: ["Отлично", "Замолчи", "Спасибо", "Привет"], correct: 1 },
+                    { category: "Флаги", question: "Какого цвета НЕТ на флаге России?", answers: ["Белый", "Синий", "Красный", "Зелёный"], correct: 3 },
+                    { category: "Эмодзи", question: "Какой эмодзи означает 'смех до слёз'?", answers: ["😂", "😭", "😊", "😅"], correct: 0 }
+                ]
+            },
+            gaming: {
+                questions: [
+                    { category: "Игры", question: "В какой игре есть персонаж Марио?", answers: ["Sonic", "Super Mario Bros", "Zelda", "Pokemon"], correct: 1 },
+                    { category: "История", question: "Какая игра считается первой в жанре Battle Royale?", answers: ["Fortnite", "PUBG", "PlayerUnknown's Battlegrounds (мод)", "Apex Legends"], correct: 2 },
+                    { category: "Персонажи", question: "Кто главный герой игры The Witcher?", answers: ["Геральт из Ривии", "Йеннифэр", "Цири", "Лютик"], correct: 0 },
+                    { category: "Механики", question: "Что такое NPC?", answers: ["Игровой персонаж", "Неигровой персонаж", "Босс", "Квест"], correct: 1 },
+                    { category: "Игры", question: "Какая компания создала Minecraft?", answers: ["Electronic Arts", "Mojang", "Activision", "Ubisoft"], correct: 1 },
+                    { category: "Киберспорт", question: "Какая игра самая популярная в киберспорте?", answers: ["CS:GO/DOTA 2", "FIFA", "Tennis", "Golf"], correct: 0 },
+                    { category: "Персонажи", question: "Как зовут главного героя Halo?", answers: ["Мастер Чиф", "Кортана", "Арбитр", "Сержант Джонсон"], correct: 0 },
+                    { category: "Игры", question: "В какой игре нужно ловить покемонов?", answers: ["Pokemon GO", "Monster Hunter", "Digimon", "Temtem"], correct: 0 },
+                    { category: "История", question: "В каком году вышла первая PlayStation?", answers: ["1992", "1994", "1996", "1998"], correct: 1 },
+                    { category: "Механики", question: "Что такое DLC?", answers: ["Новая игра", "Дополнение к игре", "Патч", "Мод"], correct: 1 }
+                ]
+            }
+        };
+
+        // ===== 🎮 GAME STATE =====
+        let currentQuiz = null;
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        let particlesInterval = null;
+
+        // ===== 🎨 PARTICLE SYSTEM =====
+        function createParticles(theme) {
+            const container = document.getElementById('particles');
+            container.innerHTML = '';
+            
+            const colors = {
+                'default': ['#a855f7', '#667eea', '#ec4899', '#f472b6', '#ffffff'],
+                'nature': ['#22c55e', '#16a34a', '#4facfe', '#7e8ba3', '#ffffff'],
+                'animals': ['#84cc16', '#65a30d', '#74c69d', '#a8e063', '#ffffff'],
+                'symbols': ['#f97316', '#ea580c', '#ffb700', '#ffcd38', '#ffffff'],
+                'gaming': ['#22d3ee', '#818cf8', '#e879f9', '#f472b6', '#ffffff']
+            };
+            
+            const particleCount = theme === 'gaming' ? 25 : 15;
+            const themeColors = colors[theme] || colors['default'];
+            
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    const size = Math.random() * 6 + 3;
+                    const color = themeColors[Math.floor(Math.random() * themeColors.length)];
+                    const left = Math.random() * 100;
+                    const duration = Math.random() * 8 + 6;
+                    const delay = Math.random() * 3;
+                    
+                    particle.style.cssText = `
+                        width: ${size}px;
+                        height: ${size}px;
+                        background: ${color};
+                        left: ${left}%;
+                        animation-duration: ${duration}s;
+                        animation-delay: ${delay}s;
+                        box-shadow: 0 0 ${size * 2}px ${color};
+                    `;
+                    
+                    container.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), (duration + delay) * 1000);
+                }, i * 200);
+            }
+        }
+
+        function startParticleLoop(theme) {
+            if (particlesInterval) clearInterval(particlesInterval);
+            createParticles(theme);
+            particlesInterval = setInterval(() => createParticles(theme), 3000);
+        }
+
+        function stopParticles() {
+            if (particlesInterval) {
+                clearInterval(particlesInterval);
+                particlesInterval = null;
+            }
+            document.getElementById('particles').innerHTML = '';
+        }
+
+        // ===== 🎊 CONFETTI =====
+        function createConfetti() {
+            const colors = ['#22c55e', '#16a34a', '#3b82f6', '#8b5cf6', '#ec4899', '#f97316', '#eab308', '#22d3ee'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const left = Math.random() * 100;
+                    const rotation = Math.random() * 360;
+                    const size = Math.random() * 6 + 6;
+                    
+                    confetti.style.cssText = `
+                        left: ${left}%;
+                        background: ${color};
+                        transform: rotate(${rotation}deg);
+                        width: ${size}px;
+                        height: ${size}px;
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                    `;
+                    
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 40);
+            }
+        }
+
+        // ===== 🎮 QUIZ FUNCTIONS =====
+        function openQuiz(quizName) {
+            const transition = document.getElementById('pageTransition');
+            transition.style.display = 'none';
+            
+            document.getElementById('mainMenu').classList.add('hidden');
+            document.getElementById('quiz-' + quizName).classList.remove('hidden');
+            
+            document.body.className = 'bg-' + quizName;
+            startParticleLoop(quizName);
+            
+            currentQuiz = quizName;
+        }
+
+        function backToMenu() {
+            stopParticles();
+            
+            document.querySelectorAll('.quiz-container').forEach(q => q.classList.add('hidden'));
+            document.getElementById('mainMenu').classList.remove('hidden');
+            
+            document.body.className = 'bg-default';
+            startParticleLoop('default');
+            
+            currentQuiz = null;
+        }
+
+        function startQuiz(quizName) {
+            document.getElementById('start-' + quizName).classList.add('hidden');
+            document.getElementById('screen-' + quizName).classList.remove('hidden');
+            currentQuestion = 0;
+            score = 0;
+            showQuestion(quizName);
+        }
+
+        function showQuestion(quizName) {
+            answered = false;
+            const q = quizzes[quizName].questions[currentQuestion];
+            const total = quizzes[quizName].questions.length;
+            
+            document.getElementById('counter-' + quizName).textContent = 
+                `Вопрос ${currentQuestion + 1} из ${total}`;
+            document.getElementById('badge-' + quizName).textContent = q.category;
+            document.getElementById('question-' + quizName).textContent = q.question;
+            
+            const progress = ((currentQuestion) / total) * 100;
+            document.getElementById('progress-' + quizName).style.width = progress + '%';
+            const progressBar = document.querySelector(`#screen-${quizName} .progress-bar`);
+            if (progressBar) progressBar.setAttribute('aria-valuenow', Math.round(progress));
+            
+            const container = document.getElementById('answers-' + quizName);
+            container.innerHTML = '';
+            
+            q.answers.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-label', `Вариант ${index + 1}: ${answer}`);
+                btn.dataset.number = index + 1;
+                btn.innerHTML = `<span>${answer}</span>`;
+                btn.onclick = () => checkAnswer(quizName, index);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(quizName, selectedIndex) {
+            if (answered) return;
+            answered = true;
+            
+            const q = quizzes[quizName].questions[currentQuestion];
+            const buttons = document.querySelectorAll('#answers-' + quizName + ' .answer-btn');
+            
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                btn.setAttribute('aria-disabled', 'true');
+                if (index === q.correct) {
+                    btn.classList.add('correct');
+                    btn.setAttribute('aria-checked', 'true');
+                } else if (index === selectedIndex && index !== q.correct) {
+                    btn.classList.add('wrong');
+                    btn.setAttribute('aria-checked', 'false');
+                }
+            });
+            
+            if (selectedIndex === q.correct) {
+                score++;
+            }
+            
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < quizzes[quizName].questions.length) {
+                    showQuestion(quizName);
+                } else {
+                    showResults(quizName);
+                }
+            }, 1900);
+        }
+
+        function showResults(quizName) {
+            document.getElementById('screen-' + quizName).classList.add('hidden');
+            document.getElementById('result-' + quizName).classList.remove('hidden');
+            
+            const total = quizzes[quizName].questions.length;
+            const percentage = (score / total) * 100;
+            
+            animateScore(quizName, score, total);
+            
+            let message, description;
+            if (percentage === 100) {
+                message = "🌟 Великолепно! Вы настоящий эксперт!";
+                description = "Идеальный результат! Вы прекрасно разбираетесь в теме и можете гордиться своими знаниями!";
+                if (quizName === 'gaming') {
+                    message = "🏆 PERFECT! LEGENDARY PLAYER!";
+                    description = "Flawless victory! You've mastered this game universe!";
+                }
+                createConfetti();
+            } else if (percentage >= 80) {
+                message = "✨ Отличный результат!";
+                description = "Вы хорошо знаете материал! Ещё немного практики — и вы станете настоящим мастером!";
+                if (quizName === 'gaming') {
+                    message = "🎮 EPIC WIN! Great job!";
+                    description = "You're a pro gamer! Just a few more points to perfection!";
+                }
+            } else if (percentage >= 60) {
+                message = "👍 Хорошо!";
+                description = "Неплохо, но есть куда расти! Продолжайте изучать тему и ваши результаты улучшатся!";
+                if (quizName === 'gaming') {
+                    message = "⚡ Good run! Keep grinding!";
+                    description = "Solid performance! Practice makes perfect - try again!";
+                }
+            } else {
+                message = "💪 Не сдавайтесь!";
+                description = "Каждый эксперт когда-то начинал! Пройдите викторину ещё раз и закрепите знания!";
+                if (quizName === 'gaming') {
+                    message = "🔄 Game Over? Try again!";
+                    description = "Every pro started somewhere! One more round and you'll level up!";
+                }
+            }
+            
+            document.getElementById('message-' + quizName).textContent = message;
+            document.getElementById('desc-' + quizName).textContent = description;
+        }
+
+        function animateScore(quizName, current, total) {
+            const scoreEl = document.getElementById('score-' + quizName);
+            let displayed = 0;
+            const increment = Math.ceil(total / 20);
+            const timer = setInterval(() => {
+                displayed += increment;
+                if (displayed >= current) {
+                    displayed = current;
+                    clearInterval(timer);
+                }
+                scoreEl.textContent = `${displayed}/${total}`;
+            }, 80);
+        }
+
+        function restartQuiz(quizName) {
+            document.getElementById('result-' + quizName).classList.add('hidden');
+            document.getElementById('start-' + quizName).classList.remove('hidden');
+        }
+
+        // ===== ⌨️ KEYBOARD NAVIGATION =====
+        function initKeyboardNav() {
+            document.querySelectorAll('.quiz-card').forEach(card => {
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                const activeQuiz = document.querySelector('.quiz-container:not(.hidden)');
+                if (!activeQuiz) return;
+                
+                const answers = activeQuiz.querySelectorAll('.answer-btn:not(:disabled)');
+                if (answers.length === 0) return;
+                
+                const focused = document.activeElement;
+                const index = Array.from(answers).indexOf(focused);
+                
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const next = answers[(index + 1) % answers.length];
+                    next?.focus();
+                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const prev = answers[(index - 1 + answers.length) % answers.length];
+                    prev?.focus();
+                } else if (e.key === 'Enter' || e.key === ' ') {
+                    if (focused.classList.contains('answer-btn')) {
+                        e.preventDefault();
+                        focused.click();
+                    }
+                }
+            });
+        }
+
+        // ===== 🚀 INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            startParticleLoop('default');
+            initKeyboardNav();
+            
+            setTimeout(() => {
+                const transition = document.getElementById('pageTransition');
+                if (transition) transition.style.display = 'none';
+            }, 1000);
+            
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    stopParticles();
+                } else if (currentQuiz) {
+                    startParticleLoop(currentQuiz);
+                } else {
+                    startParticleLoop('default');
+                }
+            });
+        });
+
+        window.addEventListener('beforeunload', function() {
+            stopParticles();
+        });
+    </script>
+</body>
+</html>
